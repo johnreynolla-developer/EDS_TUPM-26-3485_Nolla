@@ -1,0 +1,779 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Research Dashboard | IND-03</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f3f6fc;
+            color: #172b4d;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background: #102a56;
+            color: white;
+            padding: 30px 22px;
+        }
+
+        .brand {
+            font-size: 21px;
+            font-weight: 800;
+            margin-bottom: 45px;
+        }
+
+        .brand span {
+            color: #62a6ff;
+        }
+
+        .nav-label {
+            font-size: 11px;
+            color: #a9bddc;
+            letter-spacing: 1.5px;
+            margin-bottom: 15px;
+        }
+
+        .nav-item {
+            display: block;
+            padding: 13px 15px;
+            margin-bottom: 9px;
+            border-radius: 9px;
+            color: #e2ebfa;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .nav-item.active,
+        .nav-item:hover {
+            background: #2459a5;
+            color: white;
+        }
+
+        .sidebar-footer {
+            position: absolute;
+            bottom: 30px;
+            left: 22px;
+            right: 22px;
+            font-size: 11px;
+            color: #a9bddc;
+            line-height: 1.8;
+        }
+
+        /* MAIN CONTENT */
+
+        .main {
+            margin-left: 250px;
+            padding: 35px 45px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+            gap: 15px;
+        }
+
+        .topbar h2 {
+            font-size: 23px;
+            color: #102a56;
+        }
+
+        .user-badge {
+            background: white;
+            padding: 11px 18px;
+            border-radius: 30px;
+            font-size: 13px;
+            color: #2459a5;
+            font-weight: 600;
+            box-shadow: 0 3px 15px rgba(16,42,86,0.06);
+        }
+
+        /* WELCOME */
+
+        .welcome {
+            background: linear-gradient(120deg, #12366d, #2874ce);
+            color: white;
+            padding: 35px;
+            border-radius: 17px;
+            margin-bottom: 28px;
+            box-shadow: 0 8px 25px rgba(22,75,145,0.15);
+        }
+
+        .welcome .eyebrow {
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: #c5dcff;
+            margin-bottom: 12px;
+        }
+
+        .welcome h1 {
+            font-size: 27px;
+            margin-bottom: 12px;
+        }
+
+        .welcome p {
+            color: #e0edff;
+            font-size: 13px;
+            line-height: 1.8;
+            max-width: 750px;
+        }
+
+        /* SECTION TITLES */
+
+        .section-title {
+            font-size: 18px;
+            color: #102a56;
+            margin: 30px 0 17px;
+        }
+
+        /* STATISTICS */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 23px;
+            border-radius: 13px;
+            border: 1px solid #e6edf7;
+            box-shadow: 0 4px 15px rgba(16,42,86,0.04);
+            min-width: 0;
+        }
+
+        .stat-card p {
+            font-size: 12px;
+            color: #71819b;
+            margin-bottom: 13px;
+        }
+
+        .stat-card h3 {
+            font-size: 25px;
+            color: #174b91;
+            overflow-wrap: anywhere;
+        }
+
+        .stat-card small {
+            color: #8291a8;
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        /* RESEARCH INFORMATION */
+
+        .info-card {
+            background: white;
+            border: 1px solid #e6edf7;
+            border-radius: 13px;
+            padding: 25px;
+            margin-top: 18px;
+            line-height: 1.9;
+            font-size: 13px;
+            box-shadow: 0 4px 15px rgba(16,42,86,0.04);
+        }
+
+        .info-card strong {
+            color: #174b91;
+        }
+
+        /* GRAPHS AND ANIMATIONS */
+
+        .graph-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .graph-card,
+        .animation-card {
+            background: white;
+            border: 1px solid #e6edf7;
+            padding: 20px;
+            border-radius: 13px;
+            box-shadow: 0 4px 15px rgba(16,42,86,0.04);
+            min-width: 0;
+        }
+
+        .graph-card h3,
+        .animation-card h3 {
+            color: #173c70;
+            font-size: 14px;
+            margin-bottom: 16px;
+        }
+
+        .graph-card img,
+        .animation-card img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            display: block;
+        }
+
+        .graph-note,
+        .animation-note {
+            color: #7b8ba3;
+            font-size: 11px;
+            margin-top: 12px;
+            line-height: 1.6;
+        }
+
+        /* RESEARCH NOTE */
+
+        .notice {
+            background: #edf5ff;
+            border-left: 4px solid #2874ce;
+            padding: 17px 20px;
+            border-radius: 7px;
+            color: #31557f;
+            font-size: 12px;
+            line-height: 1.8;
+            margin-top: 22px;
+        }
+
+        /* LOGOUT */
+
+        .logout-form {
+            margin-top: 35px;
+        }
+
+        .logout-btn {
+            background: #174b91;
+            color: white;
+            border: none;
+            padding: 12px 23px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .logout-btn:hover {
+            background: #102a56;
+        }
+
+        /* FOOTER */
+
+        footer {
+            margin-top: 40px;
+            border-top: 1px solid #e1e9f4;
+            padding-top: 20px;
+            color: #8795aa;
+            font-size: 11px;
+            text-align: center;
+        }
+
+        /* TABLET */
+
+        @media (max-width: 900px) {
+
+            .sidebar {
+                width: 190px;
+            }
+
+            .main {
+                margin-left: 190px;
+                padding: 25px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .graph-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 600px) {
+
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+                padding: 18px;
+            }
+
+            .brand {
+                margin-bottom: 15px;
+            }
+
+            .sidebar-footer {
+                display: none;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 20px 15px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .welcome {
+                padding: 25px;
+            }
+
+            .welcome h1 {
+                font-size: 22px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            IND-<span>03</span>
+        </div>
+
+        <p class="nav-label">MAIN MENU</p>
+
+        <a href="#overview" class="nav-item active">
+            ▦ Dashboard
+        </a>
+
+        <a href="{{ url_for('research_data') }}" class="nav-item">
+            ▤ Research Data
+        </a>
+
+        <a href="#research" class="nav-item">
+            ▤ Research Information
+        </a>
+
+        <a href="#statistics" class="nav-item">
+            ▥ Statistics
+        </a>
+
+        <a href="#visualizations" class="nav-item">
+            ▧ Data Visualizations
+        </a>
+
+        <div class="sidebar-footer">
+            <strong>IND-03 RESEARCH PROJECT</strong><br>
+            Wastewater Temperature Analysis<br>
+            Research Dashboard
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main">
+
+        <!-- TOP BAR -->
+
+        <div class="topbar">
+
+            <h2>Research Dashboard</h2>
+
+            <div class="user-badge">
+                ● {{ user.username }}
+            </div>
+
+        </div>
+
+
+        <!-- WELCOME SECTION -->
+
+        <section class="welcome" id="overview">
+
+            <div class="eyebrow">
+                INDUSTRIAL RESEARCH PROJECT · IND-03
+            </div>
+
+            <h1>
+                Welcome, {{ user.username }}!
+            </h1>
+
+            <p>
+                Welcome to the research monitoring dashboard.
+                Explore the statistical analysis, temperature trends,
+                and data visualizations of wastewater treatment systems.
+            </p>
+
+        </section>
+
+
+        <!-- RESEARCH OVERVIEW -->
+
+        <h2 class="section-title" id="research">
+            Research Overview
+        </h2>
+
+        <div class="info-card">
+
+            <p>
+                <strong>Topic ID:</strong> IND-03
+            </p>
+
+            <p>
+                <strong>Research Title:</strong><br>
+                Statistical Analysis and Visualization of Effluent
+                Temperature Changes in Wastewater Treatment Systems
+            </p>
+
+            <p>
+                <strong>Research Focus:</strong><br>
+                Analysis of temperature changes over documented
+                time intervals in wastewater treatment systems.
+            </p>
+
+        </div>
+
+
+        <!-- DYNAMIC STATISTICAL SUMMARY -->
+
+        <h2 class="section-title" id="statistics">
+            Statistical Summary
+        </h2>
+
+        <div class="stats">
+
+            <div class="stat-card">
+
+                <p>Total Cleaned Records</p>
+
+                <h3>
+                    {{ "{:,}".format(total_records) }}
+                </h3>
+
+                <small>
+                    Records from the analysis CSV
+                </small>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <p>Facilities Analyzed</p>
+
+                <h3>
+                    {{ "%02d"|format(facility_count) }}
+                </h3>
+
+                <small>
+                    Facilities found in statistics CSV
+                </small>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <p>Data Visualizations</p>
+
+                <h3>
+                    {{ visualization_count }}
+                </h3>
+
+                <small>
+                    3 graphs and 2 animations
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <!-- DYNAMIC FACILITY AVERAGES -->
+
+        <h2 class="section-title">
+            Average Temperature by Facility
+        </h2>
+
+        <div class="stats">
+
+            {% for facility in facility_stats %}
+
+            <div class="stat-card">
+
+                <p>{{ facility.facility }}</p>
+
+                <h3>
+
+                    {% if facility.mean is not none %}
+
+                        {{ "%.2f"|format(facility.mean) }} °C
+
+                    {% else %}
+
+                        N/A
+
+                    {% endif %}
+
+                </h3>
+
+                <small>
+                    Mean temperature ·
+                    {{ facility.count }} records
+                </small>
+
+            </div>
+
+            {% else %}
+
+            <div class="info-card">
+                No facility statistics available.
+                Please run the research analysis first.
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- DYNAMIC TEMPERATURE CHANGE RATES -->
+
+        <h2 class="section-title">
+            Average Temperature Change Rate
+        </h2>
+
+        <div class="stats">
+
+            {% for rate in rate_statistics %}
+
+            <div class="stat-card">
+
+                <p>{{ rate.facility }}</p>
+
+                <h3>
+
+                    {% if rate.average_rate is not none %}
+
+                        {{ "%.6f"|format(rate.average_rate) }}
+
+                    {% else %}
+
+                        N/A
+
+                    {% endif %}
+
+                </h3>
+
+                <small>
+                    Average temperature change rate · °C per hour
+                </small>
+
+            </div>
+
+            {% else %}
+
+            <div class="info-card">
+                No temperature change rate data available.
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- STATIC GRAPHS -->
+
+        <h2 class="section-title" id="visualizations">
+            Research Data Visualizations
+        </h2>
+
+        <div class="graph-grid">
+
+
+            <!-- GRAPH 1 -->
+
+            <div class="graph-card">
+
+                <h3>
+                    01 — Daily Temperature Trends
+                </h3>
+
+                <img
+                    src="{{ url_for('static', filename='graphs/daily_temperature_trend.png') }}"
+                    alt="Daily temperature trends graph"
+                >
+
+                <p class="graph-note">
+                    Daily temperature patterns across the three facilities.
+                </p>
+
+            </div>
+
+
+            <!-- GRAPH 2 -->
+
+            <div class="graph-card">
+
+                <h3>
+                    02 — Temperature Distribution
+                </h3>
+
+                <img
+                    src="{{ url_for('static', filename='graphs/temperature_distribution.png') }}"
+                    alt="Temperature distribution graph"
+                >
+
+                <p class="graph-note">
+                    Comparison of temperature distributions by facility.
+                </p>
+
+            </div>
+
+
+            <!-- GRAPH 3 -->
+
+            <div class="graph-card">
+
+                <h3>
+                    03 — Monthly Average Temperature
+                </h3>
+
+                <img
+                    src="{{ url_for('static', filename='graphs/monthly_temperature_average.png') }}"
+                    alt="Monthly average temperature graph"
+                >
+
+                <p class="graph-note">
+                    Monthly average temperature measurements over time.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- ANIMATED VISUALIZATIONS -->
+
+        <h2 class="section-title">
+            Animated Temperature Visualizations
+        </h2>
+
+        <div class="graph-grid">
+
+
+            <!-- ANIMATION 1 -->
+
+            <div class="animation-card">
+
+                <h3>
+                    04 — Temperature Progression
+                </h3>
+
+                <img
+                    src="{{ url_for('static', filename='animations/temperature_progression.gif') }}"
+                    alt="Animated temperature progression"
+                >
+
+                <p class="animation-note">
+                    Animation showing temperature progression over
+                    the recorded observations.
+                </p>
+
+            </div>
+
+
+            <!-- ANIMATION 2 -->
+
+            <div class="animation-card">
+
+                <h3>
+                    05 — Rolling Temperature Average
+                </h3>
+
+                <img
+                    src="{{ url_for('static', filename='animations/rolling_temperature_average.gif') }}"
+                    alt="Animated rolling temperature average"
+                >
+
+                <p class="animation-note">
+                    Animation showing changes in rolling average
+                    temperature over time.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- RESEARCH NOTE -->
+
+        <div class="notice">
+
+            <strong>Research Note:</strong>
+
+            Temperature change rates are calculated from consecutive
+            sensor readings in the treatment units. These measurements
+            should not automatically be interpreted as direct effluent
+            outlet cooling rates.
+
+        </div>
+
+
+        <!-- LOGOUT -->
+
+        <form
+            method="POST"
+            action="{{ url_for('logout') }}"
+            class="logout-form"
+        >
+
+            <input
+                type="hidden"
+                name="csrf_token"
+                value="{{ csrf_token() }}"
+            >
+
+            <button type="submit" class="logout-btn">
+                Sign Out
+            </button>
+
+        </form>
+
+
+        <!-- FOOTER -->
+
+        <footer>
+            IND-03 Research Project · Wastewater Temperature Analysis
+        </footer>
+
+    </main>
+
+</body>
+
+</html>

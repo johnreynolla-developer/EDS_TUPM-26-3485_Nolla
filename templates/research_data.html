@@ -1,0 +1,425 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Research Data | Wastewater Research</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #1e293b;
+        }
+
+        .header {
+            background: #142b4a;
+            color: white;
+            padding: 22px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .header h1 {
+            font-size: 23px;
+        }
+
+        .header a {
+            color: white;
+            text-decoration: none;
+            background: #2563eb;
+            padding: 10px 16px;
+            border-radius: 7px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1450px;
+            margin: 30px auto;
+        }
+
+        .intro {
+            margin-bottom: 22px;
+        }
+
+        .intro h2 {
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        .intro p {
+            color: #64748b;
+        }
+
+        .summary {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 22px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        .summary span {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .summary h2 {
+            color: #1d4ed8;
+            font-size: 30px;
+            margin-top: 7px;
+        }
+
+        .filters {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            margin-bottom: 22px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        .filter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 14px;
+            align-items: end;
+        }
+
+        .field label {
+            display: block;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 7px;
+        }
+
+        .field input,
+        .field select {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            background: white;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 17px;
+        }
+
+        .btn {
+            display: inline-block;
+            border: none;
+            border-radius: 7px;
+            padding: 11px 17px;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #e2e8f0;
+            color: #1e293b;
+        }
+
+        .btn-download {
+            background: #15803d;
+            color: white;
+        }
+
+        .table-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        .table-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .table-heading p {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+            font-size: 13px;
+        }
+
+        th {
+            background: #eaf1fb;
+            color: #142b4a;
+            text-align: left;
+            padding: 13px 12px;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #e2e8f0;
+            white-space: nowrap;
+        }
+
+        tr:hover td {
+            background: #f8fafc;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 35px;
+            color: #64748b;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .pagination-info {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .page-links {
+            display: flex;
+            gap: 8px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                width: 94%;
+            }
+
+            .header h1 {
+                font-size: 18px;
+            }
+
+            .intro h2 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <h1>Wastewater Research System</h1>
+        <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+    </header>
+
+    <main class="container">
+
+        <section class="intro">
+            <h2>Research Data Management</h2>
+            <p>Search, filter, review, and export the cleaned wastewater temperature dataset.</p>
+        </section>
+
+        <section class="summary">
+            <span>Records matching your filters</span>
+            <h2>{{ "{:,}".format(total_records) }}</h2>
+        </section>
+
+        <section class="filters">
+            <form method="GET" action="{{ url_for('research_data') }}">
+
+                <div class="filter-grid">
+
+                    <div class="field">
+                        <label for="search">Search records</label>
+                        <input
+                            type="text"
+                            id="search"
+                            name="search"
+                            placeholder="Search dataset..."
+                            value="{{ search_query }}"
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label for="facility">Facility</label>
+                        <select id="facility" name="facility">
+                            <option value="">All Facilities</option>
+
+                            {% for facility in facilities %}
+                                <option
+                                    value="{{ facility }}"
+                                    {% if selected_facility == facility %}selected{% endif %}
+                                >
+                                    {{ facility }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="start_date">Start Date</label>
+                        <input
+                            type="date"
+                            id="start_date"
+                            name="start_date"
+                            value="{{ start_date }}"
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label for="end_date">End Date</label>
+                        <input
+                            type="date"
+                            id="end_date"
+                            name="end_date"
+                            value="{{ end_date }}"
+                        >
+                    </div>
+
+                </div>
+
+                <div class="actions">
+                    <button type="submit" class="btn btn-primary">
+                        Apply Filters
+                    </button>
+
+                    <a href="{{ url_for('research_data') }}" class="btn btn-secondary">
+                        Clear Filters
+                    </a>
+
+                    <a
+                        href="{{ url_for(
+                            'download_research_data',
+                            search=search_query,
+                            facility=selected_facility,
+                            start_date=start_date,
+                            end_date=end_date
+                        ) }}"
+                        class="btn btn-download"
+                    >
+                        Download Filtered CSV
+                    </a>
+                </div>
+
+            </form>
+        </section>
+
+        <section class="table-card">
+
+            <div class="table-heading">
+                <h3>Cleaned Temperature Records</h3>
+                <p>Showing up to {{ per_page }} records per page</p>
+            </div>
+
+            {% if rows and columns %}
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                {% for column in columns %}
+                                    <th>{{ column }}</th>
+                                {% endfor %}
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for row in rows %}
+                                <tr>
+                                    {% for value in row %}
+                                        <td>{{ value }}</td>
+                                    {% endfor %}
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+            {% else %}
+
+                <div class="empty">
+                    <h3>No records found</h3>
+                    <p>Try changing your search or filter settings.</p>
+                </div>
+
+            {% endif %}
+
+            <div class="pagination">
+
+                <div class="pagination-info">
+                    Page {{ page }} of {{ total_pages }}
+                </div>
+
+                <div class="page-links">
+
+                    {% if has_previous %}
+                        <a
+                            class="btn btn-secondary"
+                            href="{{ url_for(
+                                'research_data',
+                                page=page - 1,
+                                search=search_query,
+                                facility=selected_facility,
+                                start_date=start_date,
+                                end_date=end_date
+                            ) }}"
+                        >
+                            Previous
+                        </a>
+                    {% endif %}
+
+                    {% if has_next %}
+                        <a
+                            class="btn btn-primary"
+                            href="{{ url_for(
+                                'research_data',
+                                page=page + 1,
+                                search=search_query,
+                                facility=selected_facility,
+                                start_date=start_date,
+                                end_date=end_date
+                            ) }}"
+                        >
+                            Next
+                        </a>
+                    {% endif %}
+
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

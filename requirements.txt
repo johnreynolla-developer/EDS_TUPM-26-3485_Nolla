@@ -1,0 +1,12 @@
+Flask
+Flask-SQLAlchemy
+Flask-Login
+Flask-WTF
+WTForms
+email-validator
+pandas
+openpyxl
+matplotlib
+numpy
+Pillow
+reportlab

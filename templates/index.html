@@ -1,0 +1,291 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>IND-03 | Effluent Temperature Research</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="home-page">
+
+    <!-- NAVIGATION -->
+    <nav class="site-nav">
+        <div class="nav-container">
+            <a href="{{ url_for('home') }}" class="brand">
+                IND-<span>03</span>
+            </a>
+
+            <div class="nav-links">
+                <a href="#about">About</a>
+                <a href="#features">Research</a>
+                <a href="{{ url_for('signin') }}" class="nav-signin">Sign In</a>
+                <a href="{{ url_for('signup') }}" class="nav-button">Get Started</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <main>
+        <section class="hero-section">
+            <div class="hero-container">
+
+                <div class="hero-content">
+                    <div class="hero-label">
+                        <span class="status-dot"></span>
+                        INDUSTRIAL RESEARCH PROJECT · IND-03
+                    </div>
+
+                    <h1>
+                        Understanding
+                        <span>Effluent Temperature</span>
+                        Through Data Analysis
+                    </h1>
+
+                    <p class="hero-description">
+                        Explore temperature patterns in wastewater treatment
+                        systems through statistical analysis, research data,
+                        and interactive visualizations.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="{{ url_for('signup') }}" class="primary-button">
+                            Explore the Research
+                            <span>→</span>
+                        </a>
+
+                        <a href="#about" class="text-button">
+                            Learn More
+                        </a>
+                    </div>
+
+                    <div class="hero-note">
+                        Research focused on documented temperature measurements
+                        across wastewater treatment facilities.
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="visual-card">
+                        <div class="visual-top">
+                            <div>
+                                <span class="visual-label">RESEARCH OVERVIEW</span>
+                                <h3>Temperature Analysis</h3>
+                            </div>
+                            <span class="visual-icon">⌁</span>
+                        </div>
+
+                        <div class="visual-chart">
+                            <div class="chart-grid">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+
+                            <svg viewBox="0 0 500 210" role="img"
+                                 aria-label="Illustrative temperature trend">
+                                <defs>
+                                    <linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#2874ce" stop-opacity=".28"/>
+                                        <stop offset="100%" stop-color="#2874ce" stop-opacity="0"/>
+                                    </linearGradient>
+                                </defs>
+
+                                <path d="M0 145 C45 130 55 85 105 105 S165 155 210 112 S275 70 315 95 S385 130 420 65 S470 55 500 30 L500 210 L0 210 Z"
+                                      fill="url(#chartFill)"/>
+
+                                <path d="M0 145 C45 130 55 85 105 105 S165 155 210 112 S275 70 315 95 S385 130 420 65 S470 55 500 30"
+                                      fill="none"
+                                      stroke="#2874ce"
+                                      stroke-width="5"
+                                      stroke-linecap="round"/>
+                            </svg>
+                        </div>
+
+                        <div class="visual-footer">
+                            <div>
+                                <span class="mini-dot teal"></span>
+                                <span>Temperature trends</span>
+                            </div>
+                            <span class="illustrative-label">Illustrative graphic</span>
+                        </div>
+                    </div>
+
+                    <div class="floating-tag">
+                        <span class="floating-icon">▥</span>
+                        <div>
+                            <strong>Data-driven</strong>
+                            <small>Research approach</small>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section class="about-section" id="about">
+            <div class="section-container">
+                <div class="section-heading">
+                    <span class="section-label">ABOUT THE STUDY</span>
+                    <h2>Making research data easier to understand.</h2>
+                    <p>
+                        This project presents an organized approach to
+                        examining recorded temperature measurements in
+                        wastewater treatment systems.
+                    </p>
+                </div>
+
+                <div class="about-grid">
+                    <div class="about-card">
+                        <span class="about-number">01</span>
+                        <h3>Research Focus</h3>
+                        <p>
+                            Statistical analysis of effluent temperature
+                            changes using documented measurements and
+                            recorded time intervals.
+                        </p>
+                    </div>
+
+                    <div class="about-card">
+                        <span class="about-number">02</span>
+                        <h3>Data Analysis</h3>
+                        <p>
+                            Organized datasets and statistical summaries
+                            help examine temperature patterns across
+                            the selected facilities.
+                        </p>
+                    </div>
+
+                    <div class="about-card">
+                        <span class="about-number">03</span>
+                        <h3>Visualization</h3>
+                        <p>
+                            Graphs and visual summaries make research
+                            observations easier to explore and interpret.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FEATURES SECTION -->
+        <section class="features-section" id="features">
+            <div class="section-container">
+                <div class="features-heading">
+                    <div>
+                        <span class="section-label">RESEARCH PLATFORM</span>
+                        <h2>Explore the research components.</h2>
+                    </div>
+
+                    <p>
+                        A centralized platform for accessing the study's
+                        analysis, visualizations, and research information.
+                    </p>
+                </div>
+
+                <div class="feature-grid">
+                    <article class="feature-card">
+                        <div class="feature-icon">⌗</div>
+                        <h3>Statistical Analysis</h3>
+                        <p>
+                            Review statistical summaries and examine
+                            recorded temperature measurements.
+                        </p>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-icon">▥</div>
+                        <h3>Data Visualization</h3>
+                        <p>
+                            Explore graphical representations of
+                            temperature patterns and observations.
+                        </p>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-icon">▤</div>
+                        <h3>Research Data</h3>
+                        <p>
+                            Access organized research records and
+                            available dataset information.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- RESEARCH SCOPE -->
+        <section class="scope-section">
+            <div class="section-container">
+                <div class="scope-card">
+                    <div class="scope-icon">i</div>
+                    <div>
+                        <h3>Research Scope and Interpretation</h3>
+                        <p>
+                            Temperature change rates are calculated from
+                            consecutive sensor readings in the treatment
+                            units. These measurements should not
+                            automatically be interpreted as direct
+                            effluent outlet cooling rates.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CALL TO ACTION -->
+        <section class="cta-section">
+            <div class="section-container">
+                <div class="cta-card">
+                    <span class="section-label">IND-03 RESEARCH PROJECT</span>
+                    <h2>Explore the research platform.</h2>
+                    <p>
+                        Sign in or create an account to access the
+                        research dashboard and available data.
+                    </p>
+
+                    <div class="hero-actions centered-actions">
+                        <a href="{{ url_for('signin') }}" class="cta-light-button">
+                            Sign In
+                        </a>
+                        <a href="{{ url_for('signup') }}" class="cta-outline-button">
+                            Create Account
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div>
+                <a href="{{ url_for('home') }}" class="brand footer-brand">
+                    IND-<span>03</span>
+                </a>
+                <p>
+                    Effluent Temperature Research
+                    <br>
+                    Wastewater Treatment Systems
+                </p>
+            </div>
+
+            <div class="footer-credit">
+                <strong>John Rey M. Nolla</strong>
+                <span>BSECE 1D · TUP Manila</span>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            © 2026 IND-03 Research Project. All rights reserved.
+        </div>
+    </footer>
+
+</body>
+</html>

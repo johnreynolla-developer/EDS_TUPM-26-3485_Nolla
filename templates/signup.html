@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | IND-03</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Create Your Account</h1>
+            <p>IND-03 Research Project</p>
+        </header>
+
+        <div class="content">
+            <h2>Sign Up</h2>
+
+            <!-- Flash Messages -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <div class="flash-message {{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endwith %}
+
+            <!-- Registration Form -->
+            <form method="POST">
+                {{ form.hidden_tag() }}
+
+                <p>
+                    {{ form.username.label }}<br>
+                    {{ form.username(placeholder="Enter username") }}
+                    {% for error in form.username.errors %}
+                        <small>{{ error }}</small>
+                    {% endfor %}
+                </p>
+
+                <p>
+                    {{ form.email.label }}<br>
+                    {{ form.email(placeholder="Enter email address") }}
+                    {% for error in form.email.errors %}
+                        <small>{{ error }}</small>
+                    {% endfor %}
+                </p>
+
+                <p>
+                    {{ form.password.label }}<br>
+                    {{ form.password(placeholder="At least 8 characters") }}
+                    {% for error in form.password.errors %}
+                        <small>{{ error }}</small>
+                    {% endfor %}
+                </p>
+
+                <p>
+                    {{ form.confirm_password.label }}<br>
+                    {{ form.confirm_password(placeholder="Confirm password") }}
+                    {% for error in form.confirm_password.errors %}
+                        <small>{{ error }}</small>
+                    {% endfor %}
+                </p>
+
+                {{ form.submit(class="submit-btn") }}
+            </form>
+
+            <!-- Navigation Links -->
+            <div class="signin-links">
+                <p>
+                    Already have an account?
+                    <a href="{{ url_for('signin') }}">Sign In</a>
+                </p>
+
+                <p>
+                    <a href="{{ url_for('home') }}">Back to Home</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
+```
